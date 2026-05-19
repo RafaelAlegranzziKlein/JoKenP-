@@ -3,6 +3,7 @@ package br.ulbra.jokenpo;
 import android.media.Image;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -21,6 +22,8 @@ public class MainActivity extends AppCompatActivity {
 
     ImageButton btPapel, btPedra, btTesoura;
 
+    Button btReiniciar;
+
     TextView txPontuacao, txRes;
 
     ImageView imgBot;
@@ -38,6 +41,7 @@ public class MainActivity extends AppCompatActivity {
         btPapel = findViewById(R.id.btnPapel);
         btPedra = findViewById(R.id.btnPedra);
         btTesoura = findViewById(R.id.btnTesoura);
+        btReiniciar = findViewById(R.id.btnReiniciar);
 
 
 
@@ -59,6 +63,12 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View view) {
                 opcaoSelecionado("pedra");
 
+            }
+        });
+        btReiniciar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                reiniciarJogo();
             }
         });
     }
@@ -85,6 +95,7 @@ public class MainActivity extends AppCompatActivity {
                 (opcaoApp.equals("papel") && opcaoSelecionada.equals("pedra")) ||
                 (opcaoApp.equals("pedra") && opcaoSelecionada.equals("tesoura"))) {
             txRes.setText("Você PERDEU... :(");
+
             pontuacaoBot++;
 
 //Player ganhou
@@ -102,9 +113,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void atualizarPlacar() {
+        txPontuacao.setText("Jogador: " + pontuacaoJogador + "\n APP: " + pontuacaoBot);
+    }
 
-
-        txPontuacao.setText("Jogador: " + pontuacaoJogador + "\n - APP: " + pontuacaoBot);
+    public void reiniciarJogo() {
+        pontuacaoJogador = 0;
+        pontuacaoBot = 0;
+        atualizarPlacar();
+        imgBot.setImageResource(R.drawable.img);//Reinicia a imagem
     }
 }
 
